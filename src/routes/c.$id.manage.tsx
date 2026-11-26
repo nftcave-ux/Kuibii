@@ -2,7 +2,9 @@ import { Help, useExperience, type HelpTopic } from "@/components/experience";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { ClientOnly } from "@tanstack/react-router";
+const FuseDeploy = lazy(() => import("@/components/fuse-deploy"));
 import { toast } from "sonner";
 import { Copy, Download, Trash2, Upload } from "lucide-react";
 import { z } from "zod";
@@ -142,6 +144,12 @@ function ManagePage() {
           </div>
         );
       })()}
+      {c.chain === "fuse" && (
+        <div className="mt-6 rounded border border-primary/50 p-4">
+          <h3 className="mb-3 font-bold">{text("Deploy token on Fuse", "Make your coins real 🚀")}</h3>
+          <ClientOnly fallback={null}><Suspense fallback={null}><FuseDeploy campaignId={c.id} name={c.name} symbol={c.symbol} /></Suspense></ClientOnly>
+        </div>
+      )}
       <TokenBlueprintSummary blueprint={c.token_config?.blueprint} />
       <details className="mt-6 rounded border border-border p-4">
         <summary className="cursor-pointer font-bold">{text("Simulation (what-if)", "Pretend play 🔮")}</summary>
