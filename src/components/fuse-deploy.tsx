@@ -6,8 +6,6 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FUSE_TOKEN_ABI, FUSE_TOKEN_BYTECODE } from "@/lib/fuse-token";
 
-// WalletConnect / Reown project IDs are public identifiers.
-const config = getDefaultConfig({ appName: "Kuibii", projectId: "2acf1c5786097ba19d8f61c8f74619c7", chains: [fuse], ssr: false });
 const EXPLORER = "https://explorer.fuse.io";
 
 function Deployer({ campaignId, name, symbol }: { campaignId: string; name: string; symbol: string }) {
@@ -42,6 +40,15 @@ function Deployer({ campaignId, name, symbol }: { campaignId: string; name: stri
 }
 
 export default function FuseDeploy(props: { campaignId: string; name: string; symbol: string }) {
+  // Created only when this ClientOnly wallet view mounts. The app's root
+  // QueryClientProvider supplies React Query to Wagmi and RainbowKit.
+  const [config] = useState(() => getDefaultConfig({
+    appName: "Kuibii",
+    // WalletConnect / Reown project IDs are public identifiers.
+    projectId: "2acf1c5786097ba19d8f61c8f74619c7",
+    chains: [fuse],
+    ssr: false,
+  }));
   return (
     <WagmiProvider config={config}>
       <RainbowKitProvider theme={darkTheme()} initialChain={fuse}>

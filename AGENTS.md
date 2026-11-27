@@ -16,3 +16,4 @@
 - Share the token utility catalog, editor and validation schema across distribution campaigns and launchpad projects; launchpad utility is descriptive and never modifies the backer pool, yield or claims — why: coin planning must stay consistent without changing funding mechanics.
 - Keep creation section contents mounted when collapsed — why: collapsing must preserve unsaved settings and simulator state.
 - Spanish is a display-layer translation: src/lib/i18n-es.json (English text -> Spanish) applied to rendered text by a DOM translator started from the root provider; add new UI strings to that file — why: avoids rewriting every text() call site.
+- Keep RainbowKit on its supported Wagmi major and pin the tested Viem version; initialize wallet configuration inside the ClientOnly-mounted view and reuse the root QueryClientProvider — why: incompatible peers or unresolved optional imports can block all client interactions.
