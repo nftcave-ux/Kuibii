@@ -1,4 +1,4 @@
-import { Field, Help, useExperience } from "@/components/experience";
+import { Field, Help, useExperience, ComingSoon } from "@/components/experience";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
@@ -34,8 +34,13 @@ export const Route = createFileRoute("/launchpad/")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(launchesQuery),
   errorComponent: () => <p className="p-10 text-center">The launchpad didn't load.</p>,
-  component: LaunchpadPage,
+  component: LaunchpadPageGate,
 });
+
+function LaunchpadPageGate() {
+  const { future } = useExperience();
+  return future ? <LaunchpadPage /> : <ComingSoon title="Smart launchpad" pro="Soon projects will be funded with staking yield, not principal: backers keep their deposit and earn project tokens." kid="Soon you can help projects with piggy-bank reward drips while keeping your own coins." />;
+}
 
 function LaunchpadPage() {
   const { text } = useExperience();

@@ -88,7 +88,7 @@ function CreatePage() {
     setVesting({ enabled: false, tge_percent: 20, cliff_months: 3, duration_months: 12 });
     setConds([]); setUtil(emptyConfig);
   }
-  const { kid } = useExperience();
+  const { kid, future } = useExperience();
   function applyCase(u: UseCase) {
     setF((x) => ({ ...x, distribution_mode: u.mode, fixed_amount: u.fixed_amount || x.fixed_amount }));
     if (u.tiers.length) setTiers(u.tiers);
@@ -166,6 +166,7 @@ function CreatePage() {
         </div>
       </Section>
 
+      {future && <>
       <Section n="02" title={text("Conditional Distribution", "Loot Drops / Treat Sharing 🍬")}>
         <Help topic="allocation">{text("Distribution mode", "How will you share?")}</Help>
         <div className="inline-flex max-w-full flex-wrap rounded border border-border p-1">
@@ -265,6 +266,7 @@ function CreatePage() {
       <Section n="07" title={text("Simulation", "Pretend play 🔮")}>
         <TokenSimulator symbol={f.symbol || "TOKEN"} supply={f.total_supply} perRecipient={f.distribution_mode === "fixed" ? f.fixed_amount : (tiers[0]?.amount ?? 0)} vesting={vesting} conditionCount={conds.length} blueprint={util.blueprint} />
       </Section>
+      </>}
 
       {warnings.length > 0 && (
         <ul role="alert" className="mb-6 space-y-1 rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">

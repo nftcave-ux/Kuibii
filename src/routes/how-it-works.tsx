@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, Coins, ListChecks, PiggyBank, ShieldCheck, Timer
 import { useState } from "react";
 import { Help, useExperience } from "@/components/experience";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { CONDITIONS, USE_CASES } from "@/lib/conditions";
 
 export const Route = createFileRoute("/how-it-works")({
@@ -52,7 +53,7 @@ const details: Record<string, [string, string]> = {
 const groups = [...new Set(CONDITIONS.map((condition) => condition.group))];
 
 function GuidePage() {
-  const { text, kid } = useExperience();
+  const { text, kid, future, setFuture } = useExperience();
   const [group, setGroup] = useState("All");
   const [search, setSearch] = useState("");
   const visible = CONDITIONS.filter((condition) => (group === "All" || condition.group === group) && `${condition.pro} ${condition.kid} ${condition.group} ${details[condition.id]?.join(" ")}`.toLowerCase().includes(search.toLowerCase()));
@@ -121,6 +122,16 @@ function GuidePage() {
       <div className="flex items-center gap-3"><Users className="text-primary" /><h2 className="text-2xl font-bold">{text("04 / Ideas to start with", "04 / Pick an adventure 🎉")}</h2></div>
       <p className="mt-4 text-muted-foreground">{text("Use these editable templates in the distribution creator. They are examples, not live campaigns.", "These are recipe ideas for sharing treasure, not real projects. Change any ingredient!")}</p>
       <div className="mt-6 grid gap-x-10 sm:grid-cols-2">{USE_CASES.map((example) => <article key={example.id} className="border-t border-border py-5"><h3 className="font-bold">{text(example.pro, example.kid)}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{kid ? example.conditions.map((condition) => CONDITIONS.find((definition) => definition.id === condition.type)?.kid).join(" · ") : example.blurb}</p></article>)}</div>
+    </section>
+
+    <section id="future" className="mt-16 scroll-mt-6 border-t border-border pt-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <label htmlFor="future-toggle" className="font-mono text-xs uppercase text-muted-foreground">{text("Activate the future", "Activate the future 🔮")}</label>
+          <p className="mt-1 max-w-xl text-xs text-muted-foreground">{future ? text("Preview features unlocked: advanced creation steps, launchpad, smart transactions and smart trade. They are planners only.", "Future toys unlocked! They are pretend planners for now.") : text("Preview upcoming planners. Only Fuse token creation is live today.", "Peek at toys that are coming. Only Fuse coins are real today.")}</p>
+        </div>
+        <Switch id="future-toggle" checked={future} onCheckedChange={setFuture} />
+      </div>
     </section>
   </div>;
 }

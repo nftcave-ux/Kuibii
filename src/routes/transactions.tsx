@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useExperience } from "@/components/experience";
+import { useExperience, ComingSoon } from "@/components/experience";
 import { ContractBuilder, type OptGroup } from "@/components/contract-builder";
 
 export const Route = createFileRoute("/transactions")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/transactions")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: TransactionsPage,
+  component: TransactionsPageGate,
 });
 
 const GROUPS: OptGroup[] = [
@@ -35,6 +35,11 @@ const GROUPS: OptGroup[] = [
     { id: "memo", pro: "Encrypted memo", kid: "Secret note", dpro: "Attach a message only the recipient reads.", dkid: "Add a hidden note.", params: [{ key: "memo", pro: "Message", kid: "Note" }] },
   ] },
 ];
+
+function TransactionsPageGate() {
+  const { future } = useExperience();
+  return future ? <TransactionsPage /> : <ComingSoon title="Smart transactions" pro="Soon you will send tokens with conditions, triggers, timings, streams, multi-send, backups and privacy — all in one transfer plan." kid="Soon you can send coins with magic rules: later, little by little, to many friends at once, or only when something happens." />;
+}
 
 function TransactionsPage() {
   const { text } = useExperience();

@@ -74,17 +74,19 @@ const explanations = {
 } as const;
 
 export type HelpTopic = keyof typeof explanations;
-const ExperienceContext = createContext({ kid: false, setKid: (_value: boolean) => {}, lang: "en" as Lang, setLang: (_value: Lang) => {} });
+const ExperienceContext = createContext({ kid: false, setKid: (_value: boolean) => {}, lang: "en" as Lang, setLang: (_value: Lang) => {}, future: false, setFuture: (_value: boolean) => {} });
 export const useExperience = () => {
-  const { kid, setKid, lang, setLang } = useContext(ExperienceContext);
-  return { kid, setKid, lang, setLang, text: (pro: string, child: string) => kid ? child : pro };
+  const { kid, setKid, lang, setLang, future, setFuture } = useContext(ExperienceContext);
+  return { kid, setKid, lang, setLang, future, setFuture, text: (pro: string, child: string) => kid ? child : pro };
 };
 
 export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [kid, setKidState] = useState(true);
   const [lang, setLangState] = useState<Lang>("en");
+  const [future, setFutureState] = useState(false);
   useEffect(() => { try {
     setKidState(localStorage.getItem("mint-mode") !== "pro");
+    setFutureState(localStorage.getItem("kuibii-future") === "on");
     const saved = localStorage.getItem("kuibii-lang");
     setLangState(saved === "es" || (!saved && navigator.language.startsWith("es")) ? "es" : "en");
   } catch {} }, []);
@@ -101,7 +103,11 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     setLangState(value);
     try { localStorage.setItem("kuibii-lang", value); } catch {}
   };
-  return <ExperienceContext.Provider value={{ kid, setKid, lang, setLang }}><TooltipProvider delayDuration={200}>{children}</TooltipProvider></ExperienceContext.Provider>;
+  const setFuture = (value: boolean) => {
+    setFutureState(value);
+    try { localStorage.setItem("kuibii-future", value ? "on" : "off"); } catch {}
+  };
+  return <ExperienceContext.Provider value={{ kid, setKid, lang, setLang, future, setFuture }}><TooltipProvider delayDuration={200}>{children}</TooltipProvider></ExperienceContext.Provider>;
 }
 
 export function Help({ topic, children }: { topic: HelpTopic; children?: ReactNode }) {
@@ -151,4 +157,13 @@ export function AppHeader() {
       </div>
     </nav>
   </header>;
+}
+export function ComingSoon({ title, pro, kid: child }: { title: string; pro: string; kid: string }) {
+  const { text } = useExperience();
+  return <div className="mx-auto max-w-3xl px-6 py-16">
+    <p className="mb-4 font-mono text-xs uppercase text-primary">KUIBII · {text("Coming soon", "Coming soon 🚧")}</p>
+    <h1 className="text-5xl font-bold leading-tight">{title}</h1>
+    <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{text(pro, child)}</p>
+    <Link to="/how-it-works" hash="future" className="mt-6 inline-block text-sm text-primary">{text("Preview it in How it works → Activate the future", "Peek at it: How it works → Activate the future")}</Link>
+  </div>;
 }

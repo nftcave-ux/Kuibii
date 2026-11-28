@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useExperience } from "@/components/experience";
+import { useExperience, ComingSoon } from "@/components/experience";
 import { ContractBuilder, type OptGroup } from "@/components/contract-builder";
 
 export const Route = createFileRoute("/trade")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/trade")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: TradePage,
+  component: TradePageGate,
 });
 
 const GROUPS: OptGroup[] = [
@@ -38,6 +38,11 @@ const GROUPS: OptGroup[] = [
     { id: "backup", pro: "Time-based login backup", kid: "Check-in backup", dpro: "If owner doesn't log in for N days, assets go to a backup wallet.", dkid: "If you forget to check in, a backup friend gets it.", params: [{ key: "days", pro: "Days", kid: "Days" }, { key: "wallet", pro: "Backup wallet", kid: "Backup friend" }] },
   ] },
 ];
+
+function TradePageGate() {
+  const { future } = useExperience();
+  return future ? <TradePage /> : <ComingSoon title="Smart trade" pro="Soon you will sell, buy, rent, borrow, stake or delegate tokens and NFTs exactly the way you want: auctions, crowdsales, multisig, shares and time-based backups." kid="Soon you can swap, lend and share your treasures with your own rules, like bidding games and team buys." />;
+}
 
 function TradePage() {
   const { text } = useExperience();
