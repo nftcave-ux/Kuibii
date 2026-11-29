@@ -38,7 +38,7 @@ export function TokenUtilitySummary({ config, name, symbol, backerPool }: { conf
         })}</ul>
       </div>)}
     </div>
-    {config.allocation && <div className="mt-6">
+    {config.allocation && Object.values(config.allocation).some((v) => v > 0) && <div className="mt-6">
       <Help topic="tokenomics"><h3 className="font-bold">{text("Planned supply split", "Future treasure pie 🥧")}</h3></Help>
       <dl className="mt-3 grid gap-3 sm:grid-cols-4">{ALLOCATION_BUCKETS.map((bucket) => {
         const pct = config.allocation?.[bucket.id] ?? 0;

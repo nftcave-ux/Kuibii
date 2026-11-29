@@ -76,7 +76,7 @@ export type TokenConfig = {
 export const emptyConfig = (): TokenConfig => ({
   blueprint: emptyBlueprint(),
   features: {}, perks: {},
-  allocation: { community: 40, team: 15, investors: 10, treasury: 20, liquidity: 15 },
+  allocation: {},
   economics: { inflation_pct: 0, burn_schedule: "", initial_price: 0 },
   branding: { logo_url: "", description: "", website: "", twitter: "", discord: "", telegram: "", whitepaper: "" },
 });

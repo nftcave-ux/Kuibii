@@ -79,7 +79,7 @@ export function TokenUtilityEditor({ value, onChange, supply }: Props) {
             </label>
           ))}
         </div>
-        <p className={`mt-2 font-mono text-xs ${total === 100 ? "text-primary" : "text-destructive"}`}>{total}% {total === 100 ? "✓" : text("— should add up to 100%", "— the pie needs to be 100%!")}</p>
+        <p className={`mt-2 font-mono text-xs ${total === 100 ? "text-primary" : total === 0 ? "text-muted-foreground" : "text-destructive"}`}>{total}% {total === 100 ? "✓" : text("— should add up to 100%", "— the pie needs to be 100%!")}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <label className="text-xs"><span className="text-muted-foreground">{text("Yearly inflation %", "New coins per year %")}</span>
             <Input type="number" min={0} className="mt-1 font-mono" value={value.economics.inflation_pct} onChange={(e) => set("economics", { ...value.economics, inflation_pct: Math.max(0, +e.target.value) })} /></label>
