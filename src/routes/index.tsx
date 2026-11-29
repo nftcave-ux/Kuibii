@@ -117,7 +117,7 @@ function CreatePage() {
     <div className="mx-auto max-w-5xl px-6 pb-24">
       <div className="py-12">
         <h1 className="max-w-3xl text-5xl font-bold leading-[1.05] md:text-6xl">
-          {text("Token Creation", "Create Magic Coins ✨")}<br /><span className="text-primary">{text("Conditional Distribution", "Decide who gets the loot.")}</span>
+          {text("Token Creation", "Create Magic Coins ✨")}<br /><span className="text-primary">{text("Create Value", "Decide who gets the loot.")}</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg font-semibold text-foreground">
           {text("Kuibii is a visual, no-code playground for programmable tokens, conditional money, and smart agreements.", "Kuibii is a visual, no-code playground for programmable tokens, conditional money, and smart agreements.")}
@@ -167,7 +167,7 @@ function CreatePage() {
       </Section>
 
       {future && <>
-      <Section n="02" title={text("Conditional Distribution", "Loot Drops / Treat Sharing 🍬")}>
+      <Section n="02" title={text("Create Value", "Loot Drops / Treat Sharing 🍬")}>
         <Help topic="allocation">{text("Distribution mode", "How will you share?")}</Help>
         <div className="inline-flex max-w-full flex-wrap rounded border border-border p-1">
           {(["fixed", "tiers"] as const).map((m) => (

@@ -137,7 +137,7 @@ export function AppHeader() {
   return <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-6">
     <Link to="/" className="font-mono text-sm tracking-widest">KUIBII</Link>
     <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-      <Link to="/" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>{text("Conditional Distribution", "🍬 Treat Sharing")}</Link>
+      <Link to="/" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>{text("Create Value", "🍬 Treat Sharing")}</Link>
       <Link to="/launchpad" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Staking Launchpad", "🐷 Piggy Bank Staking")}</Link>
       <Link to="/transactions" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Smart Transactions", "✉️ Magic Sending")}</Link>
       <Link to="/trade" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Smart Trade", "🤝 Swap Shop")}</Link>
@@ -164,6 +164,5 @@ export function ComingSoon({ title, pro, kid: child }: { title: string; pro: str
     <p className="mb-4 font-mono text-xs uppercase text-primary">KUIBII · {text("Coming soon", "Coming soon 🚧")}</p>
     <h1 className="text-5xl font-bold leading-tight">{title}</h1>
     <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{text(pro, child)}</p>
-    <Link to="/how-it-works" hash="future" className="mt-6 inline-block text-sm text-primary">{text("Preview it in How it works → Activate the future", "Peek at it: How it works → Activate the future")}</Link>
   </div>;
 }
