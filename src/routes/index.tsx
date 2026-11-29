@@ -81,13 +81,6 @@ function CreatePage() {
     if (d.conds) setConds(d.conds); if (d.util) setUtil(d.util);
   });
   const warnings = createWarnings({ ...f, tiers, vesting });
-  function resetDraft() {
-    draft.clear();
-    setF({ name: "", symbol: "", decimals: 18, total_supply: 1_000_000, chain: "fuse", distribution_mode: "fixed", fixed_amount: 100 });
-    setTiers([{ name: "Core", amount: 1000 }, { name: "Community", amount: 100 }]);
-    setVesting({ enabled: false, tge_percent: 20, cliff_months: 3, duration_months: 12 });
-    setConds([]); setUtil(emptyConfig);
-  }
   const { kid, future } = useExperience();
   function applyCase(u: UseCase) {
     setF((x) => ({ ...x, distribution_mode: u.mode, fixed_amount: u.fixed_amount || x.fixed_amount }));
@@ -156,10 +149,7 @@ function CreatePage() {
             {warnings.map((w) => <li key={w}>⚠ {w}</li>)}
           </ul>
         )}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
-          <p className="text-xs text-muted-foreground">
-            {draft.savedAt ? <>{text("Draft saved in this browser", "Saved on this device 💾")} · <button type="button" className="underline hover:text-primary" onClick={resetDraft}>{text("Start over", "Start fresh")}</button></> : null}
-          </p>
+        <div className="mt-8 flex justify-end border-t border-border pt-8">
           <Button size="lg" disabled={busy || warnings.length > 0} onClick={submit}>{busy ? text("Creating…", "Preparing your treasure…") : text("Create Value", "Create Value ✨")}</Button>
         </div>
       </Section>
