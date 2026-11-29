@@ -1,4 +1,5 @@
 # Beginner-friendly modes
+- [x] Reorder Create Value around the live token step, group upcoming pages in navigation, and correct the Kid/Pro switch direction; verified campaign creation and desktop/mobile navigation.
 - [x] Repair wallet package compatibility; verify the real campaign wallet chooser and an injected MetaMask mock connects on Fuse without runtime errors. Actual extension approval and deployment still require the user's wallet.
 - [x] Make token creation sections collapsible and verify settings survive reopening.
 - [ ] Add shared format-aware planning, nested NFT release rules and limited-supply cascade stages; save and export across both creators.

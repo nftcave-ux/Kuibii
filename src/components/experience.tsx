@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useId, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { CircleHelp } from "lucide-react";
+import { ChevronDown, CircleHelp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -137,16 +138,31 @@ export function AppHeader() {
   return <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-6">
     <Link to="/" className="font-mono text-sm tracking-widest">KUIBII</Link>
     <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-      <Link to="/" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>{text("Create Value", "🍬 Treat Sharing")}</Link>
-      <Link to="/launchpad" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Staking Launchpad", "🐷 Piggy Bank Staking")}</Link>
-      <Link to="/transactions" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Smart Transactions", "✉️ Magic Sending")}</Link>
-      <Link to="/trade" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Smart Trade", "🤝 Swap Shop")}</Link>
-      <Link to="/games" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Games", "🎮 Games")}</Link>
+      <Link to="/" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>{text("Create Value", "🍬 Create Value")}</Link>
       <Link to="/incentives" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("Incentives", "🧲 Incentives")}</Link>
       <Link to="/how-it-works" className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary" }}>{text("How it works", "📖 How it works")}</Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="ghost" className="h-auto gap-1 px-0 py-0 text-sm font-normal text-muted-foreground hover:bg-transparent hover:text-primary data-[state=open]:text-primary">
+            {text("Coming soon", "Coming soon 🚧")}<ChevronDown aria-hidden="true" className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="min-w-56">
+          {([
+            ["/launchpad", "Staking Launchpad", "🐷 Piggy Bank Staking"],
+            ["/transactions", "Smart Transactions", "✉️ Magic Sending"],
+            ["/trade", "Smart Trade", "🤝 Swap Shop"],
+            ["/games", "Games", "🎮 Games"],
+          ] as const).map(([to, pro, child]) => (
+            <DropdownMenuItem key={to} asChild className="cursor-pointer">
+              <Link to={to} activeProps={{ className: "text-primary" }}>{text(pro, child)}</Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
       <div className="flex items-center gap-2 border-l border-border pl-4">
         <Label htmlFor="kid-mode" className={kid ? "text-primary" : "text-muted-foreground"}>Kid Mode</Label>
-        <Switch id="kid-mode" aria-label="Kid Mode / Pro Mode" checked={kid} onCheckedChange={setKid} />
+        <Switch id="kid-mode" aria-label="Kid Mode / Pro Mode" checked={!kid} onCheckedChange={(pro) => setKid(!pro)} />
         <Label htmlFor="kid-mode" className={kid ? "text-muted-foreground" : "text-primary"}>Pro Mode</Label>
       </div>
       <div className="flex items-center rounded border border-border p-0.5 font-mono text-xs" role="group" aria-label="Language" data-no-translate>

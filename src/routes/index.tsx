@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Section({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(n === "01");
+  const [open, setOpen] = useState(n === "00");
   const triggerId = `creation-heading-${n}`;
   const panelId = `creation-panel-${n}`;
   return (
@@ -127,20 +127,7 @@ function CreatePage() {
         </p>
       </div>
 
-      <Section n="00" title={text("Use cases", "Party ideas 🎈")}>
-        <Help topic="useCases">{text("Start from a template", "Pick a recipe")}</Help>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {USE_CASES.map((u) => (
-            <button type="button" key={u.id} onClick={() => applyCase(u)} className="rounded border border-border bg-card p-3 text-left transition hover:border-primary">
-              <div className="font-bold">{text(u.pro, u.kid)}</div>
-              <div className="mt-1 text-xs text-muted-foreground">{u.blurb}</div>
-              <div className="mt-2 font-mono text-[10px] text-primary">{u.conditions.length} {text("conditions", "rules")}{u.vesting.enabled ? text(" · vesting", " · timers") : ""}</div>
-            </button>
-          ))}
-        </div>
-      </Section>
-
-      <Section n="01" title={text("Token", "Magic Coins 🪙")}>
+      <Section n="00" title={text("Token Creation", "Token Creation 🪙")}>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field topic="name" label={text("Name", "Coin name ✨")}>{(fieldId) => <Input id={fieldId} value={f.name} maxLength={60} placeholder="Harbor Credits" onChange={(e) => setF({ ...f, name: e.target.value })} />}</Field>
           <Field topic="symbol" label={text("Symbol", "Coin nickname")}>{(fieldId) => <Input id={fieldId} value={f.symbol} maxLength={11} placeholder="HBR" className="font-mono uppercase" onChange={(e) => setF({ ...f, symbol: e.target.value.replace(/[^a-z0-9]/gi, "") })} />}</Field>
@@ -163,6 +150,30 @@ function CreatePage() {
             })}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">{text("Only Fuse is usable for now — the other networks are coming soon.", "Only Fuse works for now — the other worlds are coming soon.")}</p>
+        </div>
+        {warnings.length > 0 && (
+          <ul role="alert" className="mt-8 space-y-1 rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+            {warnings.map((w) => <li key={w}>⚠ {w}</li>)}
+          </ul>
+        )}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
+          <p className="text-xs text-muted-foreground">
+            {draft.savedAt ? <>{text("Draft saved in this browser", "Saved on this device 💾")} · <button type="button" className="underline hover:text-primary" onClick={resetDraft}>{text("Start over", "Start fresh")}</button></> : null}
+          </p>
+          <Button size="lg" disabled={busy || warnings.length > 0} onClick={submit}>{busy ? text("Creating…", "Preparing your treasure…") : text("Create Value", "Create Value ✨")}</Button>
+        </div>
+      </Section>
+
+      <Section n="01" title={text("Coming soon: use cases", "Coming soon: use cases 🎈")}>
+        <Help topic="useCases">{text("Start from a template", "Pick a recipe")}</Help>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {USE_CASES.map((u) => (
+            <button type="button" key={u.id} onClick={() => applyCase(u)} className="rounded border border-border bg-card p-3 text-left transition hover:border-primary">
+              <div className="font-bold">{text(u.pro, u.kid)}</div>
+              <div className="mt-1 text-xs text-muted-foreground">{u.blurb}</div>
+              <div className="mt-2 font-mono text-[10px] text-primary">{u.conditions.length} {text("conditions", "rules")}{u.vesting.enabled ? text(" · vesting", " · timers") : ""}</div>
+            </button>
+          ))}
         </div>
       </Section>
 
@@ -268,17 +279,6 @@ function CreatePage() {
       </Section>
       </>}
 
-      {warnings.length > 0 && (
-        <ul role="alert" className="mb-6 space-y-1 rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
-          {warnings.map((w) => <li key={w}>⚠ {w}</li>)}
-        </ul>
-      )}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
-        <p className="text-xs text-muted-foreground">
-          {draft.savedAt ? <>{text("Draft saved in this browser", "Saved on this device 💾")} · <button type="button" className="underline hover:text-primary" onClick={resetDraft}>{text("Start over", "Start fresh")}</button></> : null}
-        </p>
-        <Button size="lg" disabled={busy || warnings.length > 0} onClick={submit}>{busy ? text("Creating…", "Preparing your treasure…") : text("Create distribution →", "Create Magic Coins ✨")}</Button>
-      </div>
     </div>
   );
 }
