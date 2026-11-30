@@ -1,4 +1,6 @@
 # Beginner-friendly modes
+- [x] Add wallet-connected My Tokens with created tokens, live received balances, verified deployment registration and signed creator management; legacy deployments can be linked with their transaction hash and creator signature.
+- [x] Verify wallet dashboard navigation, real Fuse received balances with a mock injected connection, desktop/mobile layout and signature regression tests; real deployment linking and wallet approval require the creator's wallet.
 - [x] Reorder Create Value around the live token step, group upcoming pages in navigation, and correct the Kid/Pro switch direction; verified campaign creation and desktop/mobile navigation.
 - [x] Repair wallet package compatibility; verify the real campaign wallet chooser and an injected MetaMask mock connects on Fuse without runtime errors. Actual extension approval and deployment still require the user's wallet.
 - [x] Make token creation sections collapsible and verify settings survive reopening.

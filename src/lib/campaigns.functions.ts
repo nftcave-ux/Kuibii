@@ -32,7 +32,7 @@ const createSchema = z.object({
   token_config: tokenConfigSchema.optional(),
 });
 
-const idKey = z.object({ id: z.string().uuid(), key: z.string().min(20).max(100) });
+const idKey = z.object({ id: z.string().uuid(), key: z.string().min(20).max(400) });
 
 async function sha256(s: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -47,7 +47,12 @@ async function admin() {
 async function verify(id: string, key: string) {
   const db = await admin();
   const { data } = await db.from("campaigns").select("*").eq("id", id).maybeSingle();
-  if (!data || data.manage_key_hash !== (await sha256(key))) throw new Error("Invalid manage link");
+  if (!data) throw new Error("Invalid manage link");
+  if (data.manage_key_hash !== (await sha256(key))) {
+    const { data: token, error } = await db.from("wallet_tokens").select("creator_address").eq("campaign_id", id).maybeSingle();
+    const { verifyWalletCredential } = await import("./wallet-proof");
+    if (error || !token || !(await verifyWalletCredential(key, token.creator_address))) throw new Error("Creator access expired or invalid. Reconnect from My Tokens.");
+  }
   return { db, campaign: data };
 }
 

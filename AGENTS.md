@@ -17,3 +17,6 @@
 - Keep creation section contents mounted when collapsed — why: collapsing must preserve unsaved settings and simulator state.
 - Spanish is a display-layer translation: src/lib/i18n-es.json (English text -> Spanish) applied to rendered text by a DOM translator started from the root provider; add new UI strings to that file — why: avoids rewriting every text() call site.
 - Keep RainbowKit on its supported Wagmi major and pin the tested Viem version; initialize wallet configuration inside the ClientOnly-mounted view and reuse the root QueryClientProvider — why: incompatible peers or unresolved optional imports can block all client interactions.
+- Share FuseWallet across deployment and My Tokens; keep it behind ClientOnly with lazy imports — why: wallet configuration must not execute during SSR.
+- Register a campaign deployment only after validating the Fuse receipt and exact constructor bytecode; grant wallet management only with an unexpired signature matching the registered creator, while retaining legacy secret keys — why: a connected public address alone is not authorization.
+- Discover held ERC-20 tokens through Fuse Explorer and read selected balances directly on Fuse; keep discovery failures distinct from empty balances — why: the indexer can lag or be unavailable.

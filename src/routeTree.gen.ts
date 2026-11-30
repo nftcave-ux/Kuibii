@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as IncentivesRouteImport } from './routes/incentives'
+import { Route as TokensRouteImport } from './routes/tokens'
 import { Route as TradeRouteImport } from './routes/trade'
 import { Route as TransactionsRouteImport } from './routes/transactions'
 import { Route as LaunchpadIndexRouteImport } from './routes/launchpad.index'
@@ -38,6 +39,11 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
 const IncentivesRoute = IncentivesRouteImport.update({
   id: '/incentives',
   path: '/incentives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TokensRoute = TokensRouteImport.update({
+  id: '/tokens',
+  path: '/tokens',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TradeRoute = TradeRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/games': typeof GamesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/incentives': typeof IncentivesRoute
+  '/tokens': typeof TokensRoute
   '/trade': typeof TradeRoute
   '/transactions': typeof TransactionsRoute
   '/launchpad/$id': typeof LaunchpadIdRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/games': typeof GamesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/incentives': typeof IncentivesRoute
+  '/tokens': typeof TokensRoute
   '/trade': typeof TradeRoute
   '/transactions': typeof TransactionsRoute
   '/launchpad/$id': typeof LaunchpadIdRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/games': typeof GamesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/incentives': typeof IncentivesRoute
+  '/tokens': typeof TokensRoute
   '/trade': typeof TradeRoute
   '/transactions': typeof TransactionsRoute
   '/launchpad/$id': typeof LaunchpadIdRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/games'
     | '/how-it-works'
     | '/incentives'
+    | '/tokens'
     | '/trade'
     | '/transactions'
     | '/launchpad/$id'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/games'
     | '/how-it-works'
     | '/incentives'
+    | '/tokens'
     | '/trade'
     | '/transactions'
     | '/launchpad/$id'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/games'
     | '/how-it-works'
     | '/incentives'
+    | '/tokens'
     | '/trade'
     | '/transactions'
     | '/launchpad/$id'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   GamesRoute: typeof GamesRoute
   HowItWorksRoute: typeof HowItWorksRoute
   IncentivesRoute: typeof IncentivesRoute
+  TokensRoute: typeof TokensRoute
   TradeRoute: typeof TradeRoute
   TransactionsRoute: typeof TransactionsRoute
   LaunchpadIdRoute: typeof LaunchpadIdRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/incentives'
       fullPath: '/incentives'
       preLoaderRoute: typeof IncentivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tokens': {
+      id: '/tokens'
+      path: '/tokens'
+      fullPath: '/tokens'
+      preLoaderRoute: typeof TokensRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trade': {
@@ -240,6 +260,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesRoute: GamesRoute,
   HowItWorksRoute: HowItWorksRoute,
   IncentivesRoute: IncentivesRoute,
+  TokensRoute: TokensRoute,
   TradeRoute: TradeRoute,
   TransactionsRoute: TransactionsRoute,
   LaunchpadIdRoute: LaunchpadIdRoute,

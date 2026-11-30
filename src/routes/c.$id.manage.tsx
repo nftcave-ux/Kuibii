@@ -1,5 +1,5 @@
 import { Help, useExperience, type HelpTopic } from "@/components/experience";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -42,8 +42,8 @@ function ManagePage() {
   const search = Route.useSearch();
   const [key, setKey] = useState<string | null>(null);
   useEffect(() => {
-    const k = search.key ?? localStorage.getItem(`mint-key-${id}`);
-    if (k) localStorage.setItem(`mint-key-${id}`, k);
+    const k = search.key ?? sessionStorage.getItem(`kuibii-wallet-access-${id}`) ?? localStorage.getItem(`mint-key-${id}`);
+    if (k && !k.startsWith("wallet:")) localStorage.setItem(`mint-key-${id}`, k);
     setKey(k);
   }, [id, search.key]);
 
@@ -66,7 +66,7 @@ function ManagePage() {
     return q.data.recipients.map((r, i) => ({ ...r, amount: +(allocationFor(q.data.campaign, r["tier"]) * bonusMultiplier(q.data.campaign.conditions, i)).toFixed(6) }));
   }, [q.data]);
 
-  if (!key || q.isError) return <p className="p-10 text-center text-muted-foreground">This manage link is missing or invalid.</p>;
+  if (!key || q.isError) return <div className="space-y-4 p-10 text-center text-muted-foreground"><p>This manage link is missing, invalid or expired.</p><Button asChild variant="outline"><Link to="/tokens">My Tokens</Link></Button></div>;
   if (!q.data) return <p className="p-10 text-center font-mono text-sm text-muted-foreground">loading…</p>;
 
   const c = q.data.campaign;
@@ -103,7 +103,7 @@ function ManagePage() {
     <div className="mx-auto max-w-6xl px-6 pb-24">
       <div className="flex flex-wrap items-center justify-between gap-2 py-4">
         <h2 className="text-lg font-bold">{text("Manage distribution", "Coin Vault 🔐")}</h2>
-        <Help topic="privateLink"><Button variant="ghost" size="sm" onClick={() => copy(manageUrl)}><Copy className="h-3 w-3" />{text("Copy private manage link", "Copy secret vault key")}</Button></Help>
+        {!key.startsWith("wallet:") && <Help topic="privateLink"><Button variant="ghost" size="sm" onClick={() => copy(manageUrl)}><Copy className="h-3 w-3" />{text("Copy private manage link", "Copy secret vault key")}</Button></Help>}
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8 pt-6">
@@ -147,7 +147,7 @@ function ManagePage() {
       {c.chain === "fuse" && (
         <div className="mt-6 rounded border border-primary/50 p-4">
           <h3 className="mb-3 font-bold">{text("Deploy token on Fuse", "Make your coins real 🚀")}</h3>
-          <ClientOnly fallback={null}><Suspense fallback={null}><FuseDeploy campaignId={c.id} name={c.name} symbol={c.symbol} /></Suspense></ClientOnly>
+          <ClientOnly fallback={null}><Suspense fallback={null}><FuseDeploy campaignId={c.id} name={c.name} symbol={c.symbol} manageKey={key} /></Suspense></ClientOnly>
         </div>
       )}
       <TokenBlueprintSummary blueprint={c.token_config?.blueprint} />

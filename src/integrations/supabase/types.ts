@@ -195,6 +195,44 @@ export type Database = {
           },
         ]
       }
+      wallet_tokens: {
+        Row: {
+          campaign_id: string
+          contract_address: string
+          created_at: string
+          creator_address: string
+          name: string
+          symbol: string
+          transaction_hash: string
+        }
+        Insert: {
+          campaign_id: string
+          contract_address: string
+          created_at?: string
+          creator_address: string
+          name: string
+          symbol: string
+          transaction_hash: string
+        }
+        Update: {
+          campaign_id?: string
+          contract_address?: string
+          created_at?: string
+          creator_address?: string
+          name?: string
+          symbol?: string
+          transaction_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_tokens_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: true
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
